@@ -1,0 +1,22 @@
+# local / runtime
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+persist/
+files/
+dist/
+crash.log
+*.pid
+*.lock
+# host-issued credentials and secrets
+*.key
+*.cert
+*.pem
+*.crt
+*.p12
+*.pfx
+*.env
+.iox_env
+.vscode/
