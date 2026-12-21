@@ -20,3 +20,6 @@ crash.log
 *.env
 .iox_env
 .vscode/
+
+# local registration payload (holds developer email, local paths, host nsid)
+server_entry.json
