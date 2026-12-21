@@ -1,0 +1,507 @@
+{
+  "profile": {
+    "editors": [
+      {
+        "id": "ed_play_state",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1,2,3,4,5",
+            "names": {
+              "0": "Stopped",
+              "1": "Playing",
+              "2": "Starting",
+              "3": "Error",
+              "4": "No Speaker Found",
+              "5": "Paused"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ed_artist_sel",
+        "ranges": [
+          {
+            "uom": "56",
+            "min": 0,
+            "max": 1000,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ed_album_sel",
+        "ranges": [
+          {
+            "uom": "56",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ed_track_sel",
+        "ranges": [
+          {
+            "uom": "56",
+            "min": 0,
+            "max": 300,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ed_count",
+        "ranges": [
+          {
+            "uom": "56",
+            "min": 0,
+            "max": 100000,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ed_seconds",
+        "ranges": [
+          {
+            "uom": "58",
+            "min": 0,
+            "max": 86400,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ed_volume",
+        "ranges": [
+          {
+            "uom": "51",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ed_output",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1,2",
+            "names": {
+              "0": "Auto",
+              "1": "Bluetooth",
+              "2": "Back Jack"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ed_shuffle",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1",
+            "names": {
+              "0": "Off",
+              "1": "On"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ed_repeat",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1,2",
+            "names": {
+              "0": "Off",
+              "1": "Repeat All",
+              "2": "Repeat Song"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ed_scan_state",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1,2,3,4",
+            "names": {
+              "0": "Idle",
+              "1": "Reading Share",
+              "2": "Done",
+              "3": "Failed",
+              "4": "Not Set Up"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ED_CONTROLLER_ST",
+        "ranges": [
+          {
+            "subset": "0,1",
+            "uom": "25",
+            "names": {
+              "0": "Not Connected",
+              "1": "Connected"
+            }
+          }
+        ]
+      }
+    ],
+    "nodedefs": [
+      {
+        "id": "controller",
+        "name": "Network Music",
+        "properties": [
+          {
+            "id": "ST",
+            "name": "Status",
+            "editor": "ED_CONTROLLER_ST"
+          }
+        ],
+        "cmds": {
+          "sends": [],
+          "accepts": [
+            {
+              "id": "DISCOVER",
+              "name": "Rescan Library",
+              "native": "false",
+              "parameters": []
+            }
+          ]
+        },
+        "links": {
+          "ctl": [],
+          "rsp": []
+        }
+      },
+      {
+        "id": "music_player",
+        "name": "Network Music Player",
+        "properties": [
+          {
+            "id": "ST",
+            "name": "Playback",
+            "editor": "ed_play_state"
+          },
+          {
+            "id": "ARTIST_NO",
+            "name": "Artist",
+            "editor": "ed_artist_sel"
+          },
+          {
+            "id": "ALBUM_NO",
+            "name": "Album",
+            "editor": "ed_album_sel"
+          },
+          {
+            "id": "TRACK_NO",
+            "name": "Song",
+            "editor": "ed_track_sel"
+          },
+          {
+            "id": "NOW_NO",
+            "name": "Now Playing",
+            "editor": "ed_count"
+          },
+          {
+            "id": "TRK_POS",
+            "name": "Position",
+            "editor": "ed_seconds"
+          },
+          {
+            "id": "TRK_DUR",
+            "name": "Length",
+            "editor": "ed_seconds"
+          },
+          {
+            "id": "SVOL",
+            "name": "Volume",
+            "editor": "ed_volume"
+          },
+          {
+            "id": "OUTPUT",
+            "name": "Output",
+            "editor": "ed_output"
+          },
+          {
+            "id": "SHUFFLE",
+            "name": "Shuffle",
+            "editor": "ed_shuffle"
+          },
+          {
+            "id": "REPEAT",
+            "name": "Repeat",
+            "editor": "ed_repeat"
+          },
+          {
+            "id": "SCAN_ST",
+            "name": "Music Library",
+            "editor": "ed_scan_state"
+          },
+          {
+            "id": "LIB_TRKS",
+            "name": "Songs in Library",
+            "editor": "ed_count"
+          }
+        ],
+        "cmds": {
+          "sends": [],
+          "accepts": [
+            {
+              "id": "PLAY",
+              "name": "Play / Resume",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "PLAYPAUSE",
+              "name": "Play / Pause",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "PAUSE",
+              "name": "Pause",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "STOP",
+              "name": "Stop",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "NEXT",
+              "name": "Next Song",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "PREV",
+              "name": "Previous Song",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "SKIPFWD",
+              "name": "Skip Forward",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "SKIPBACK",
+              "name": "Skip Back",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "RESTART",
+              "name": "Restart Song",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "SETARTIST",
+              "name": "Pick Artist",
+              "native": "false",
+              "parameters": [
+                {
+                  "id": "",
+                  "name": "Artist",
+                  "editor": "ed_artist_sel",
+                  "optional": false,
+                  "init": "ARTIST_NO"
+                }
+              ]
+            },
+            {
+              "id": "SETALBUM",
+              "name": "Pick Album",
+              "native": "false",
+              "parameters": [
+                {
+                  "id": "",
+                  "name": "Album",
+                  "editor": "ed_album_sel",
+                  "optional": false,
+                  "init": "ALBUM_NO"
+                }
+              ]
+            },
+            {
+              "id": "SETTRACK",
+              "name": "Play Song",
+              "native": "false",
+              "parameters": [
+                {
+                  "id": "",
+                  "name": "Song",
+                  "editor": "ed_track_sel",
+                  "optional": false,
+                  "init": "TRACK_NO"
+                }
+              ]
+            },
+            {
+              "id": "PLAYARTIST",
+              "name": "Play Artist",
+              "native": "false",
+              "parameters": [
+                {
+                  "id": "",
+                  "name": "Artist",
+                  "editor": "ed_artist_sel",
+                  "optional": false,
+                  "init": "ARTIST_NO"
+                }
+              ]
+            },
+            {
+              "id": "PLAYALBUM",
+              "name": "Play Album",
+              "native": "false",
+              "parameters": [
+                {
+                  "id": "",
+                  "name": "Album",
+                  "editor": "ed_album_sel",
+                  "optional": false,
+                  "init": "ALBUM_NO"
+                }
+              ]
+            },
+            {
+              "id": "PLAYALL",
+              "name": "Shuffle Whole Library",
+              "native": "false",
+              "parameters": []
+            },
+            {
+              "id": "SETVOL",
+              "name": "Set Volume",
+              "native": "false",
+              "parameters": [
+                {
+                  "id": "",
+                  "name": "Volume",
+                  "editor": "ed_volume",
+                  "optional": false,
+                  "init": "SVOL"
+                }
+              ]
+            },
+            {
+              "id": "SETOUT",
+              "name": "Set Output",
+              "native": "false",
+              "parameters": [
+                {
+                  "id": "",
+                  "name": "Output",
+                  "editor": "ed_output",
+                  "optional": false,
+                  "init": "OUTPUT"
+                }
+              ]
+            },
+            {
+              "id": "SETSHUF",
+              "name": "Set Shuffle",
+              "native": "false",
+              "parameters": [
+                {
+                  "id": "",
+                  "name": "Shuffle",
+                  "editor": "ed_shuffle",
+                  "optional": false,
+                  "init": "SHUFFLE"
+                }
+              ]
+            },
+            {
+              "id": "SETREP",
+              "name": "Set Repeat",
+              "native": "false",
+              "parameters": [
+                {
+                  "id": "",
+                  "name": "Repeat",
+                  "editor": "ed_repeat",
+                  "optional": false,
+                  "init": "REPEAT"
+                }
+              ]
+            },
+            {
+              "id": "RESCAN",
+              "name": "Rescan Library",
+              "native": "false",
+              "parameters": []
+            }
+          ]
+        },
+        "links": {
+          "ctl": [],
+          "rsp": []
+        }
+      }
+    ],
+    "linkdefs": []
+  },
+  "server_entry": {
+    "name": "Network Music",
+    "desc": "Play the music you keep on your home network through the eisy, out of a Bluetooth speaker or the back earphone jack. Works with a NAS (network storage drive) or a shared folder on a computer. Pick an artist, album or song from lists on the eisy screen or UD Mobile, play a whole artist or album in one press, or shuffle your whole library. Programs can start music too, for example wake-up music or a song when you arrive home.\n\nIt reads your files over Windows file sharing (SMB), so nothing is installed on the storage and no streaming account is needed. It expects the usual Artist / Album / songs folders and plays mp3, m4a, flac, wav, ogg and wma files you already own.\n\nI have only been able to test this with one Buffalo LinkStation, opened without a password (guest access), playing on a Bluetooth speaker. It should work with any storage that offers SMB file sharing, but I have not tried it. If you have a different NAS (Synology, QNAP, Western Digital, TrueNAS and so on), a shared folder on a Windows PC or Mac, a share that needs a user name and password, or you play through the back jack, please try it and send me feedback on what worked and what did not. If you would like another way to reach your music, tell me that too. Plugin produced using eisy-ai.",
+    "customParams": {
+      "NAS_HOST": "",
+      "SHARE_NAME": "",
+      "NAS_USER": "",
+      "NAS_PASSWORD": "",
+      "MUSIC_FOLDER": "",
+      "SKIP_SECONDS": "30",
+      "JACK_NAME_MATCH": "ATE1133"
+    },
+    "discover": true,
+    "isyAccess": false,
+    "requireEisyui": false,
+    "shortPoll": 10,
+    "longPoll": 300,
+    "extra_requirements": [
+      "pysmb>=1.2.9"
+    ]
+  },
+  "readme_body": "Play the music you keep on your home network through the eisy. The sound comes out of a Bluetooth speaker or the eisy's back earphone jack. It works with a NAS (a network storage drive such as a Buffalo LinkStation) or with a shared folder on a computer.\n\n## What it does\n\n* Reads your music over Windows file sharing (SMB). Nothing is installed on the storage, and nothing is copied to the eisy except the song that is playing and the next one.\n* Expects the usual layout: one folder per artist, and inside it either the songs directly or one sub-folder per album.\n* Adds a **Network Music Player** node with lists to pick an **Artist**, **Album** and **Song** from, plus Play / Pause / Stop / Next / Previous, Skip Forward / Back, Volume, Shuffle and Repeat.\n* **Play Artist**, **Play Album** and **Shuffle Whole Library** start music in one step, so they are handy in programs and in UD Mobile.\n* Shows what is playing (artist and song), the position and the length of the song.\n\n## Setup\n\n1. Install the plugin and open its configuration page.\n2. Enter **NAS_HOST** (the address of the NAS or computer, for example `192.168.0.155`) and **SHARE_NAME** (the shared folder that holds your music, for example `usbdisk1`).\n3. Leave **NAS_USER** and **NAS_PASSWORD** empty if the share opens without a login (guest access). Otherwise enter them. Like every plugin setting, the password is stored on the eisy as plain text.\n4. If your music is in a folder inside the share, put that folder in **MUSIC_FOLDER**.\n5. Save. The artist list appears in a few seconds (reading a library of several thousand songs takes about 3 seconds).\n\nPress **Rescan Library** after you add music. The list is also read again when the plugin starts and once a day while nothing is playing.\n\n## Things to know\n\n* Programs store the *number* of the artist in the list. If you add or remove artist folders, the numbers can move, so check programs that play a particular artist or album.\n* **Shuffle** and **Repeat**: Repeat takes effect at once. Shuffle takes effect the next time you start something to play.\n* The sound output follows the Podcast Player and Internet Radio plugins. **Auto** uses a connected Bluetooth speaker, otherwise the back jack.\n* Supported files: mp3, m4a, aac, flac, wav, ogg, opus, wma and aiff. Pictures, playlists and system folders are ignored.\n* If the storage is off or unreachable, the saved artist list stays in use and a message appears on the configuration page. A song that cannot be fetched or played is skipped; after three in a row, playback stops with an error.\n* Only files you already own are played. The plugin does not supply or stream any music.\n* The plugin uses the free `pysmb` library, which `install.sh` installs.\n\n## Please try it with your storage\n\nVersion 0.1.1. I (the author) have tested it with one Buffalo LinkStation opened without a password (guest access), playing on a Bluetooth speaker: reading the library, copying songs, and playing them. Everything below is expected to work but has **not** been tried:\n\n* Other NAS makes (Synology, QNAP, Western Digital, TrueNAS and others)\n* A shared folder on a Windows PC or a Mac\n* A share that needs a user name and password\n* Playing through the back earphone jack\n* Servers that only offer newer SMB3 file sharing\n* Very large libraries, and a whole album playing through\n\nIf you try one of these, please tell me what worked and what did not, and include the plugin's log if something failed. Ideas for other ways to reach your music are welcome too.\n\nPlugin produced using eisy-ai.",
+  "override_bodies": {
+    "start": "    def start(self):\n        import threading\n        import udi_interface\n        from music_player import MusicPlayer\n        LOGGER = udi_interface.LOGGER\n        LOGGER.info('Network Music starting')\n        try:\n            self.player = MusicPlayer(self.poly, self.address, 'music', 'Network Music Player', self)\n            self.poly.addNode(self.player)\n            self.player.setup(getattr(self, 'music_params', {}) or {})\n            t = threading.Timer(3.0, self.player.update_drivers)\n            t.daemon = True\n            t.start()\n        except Exception:\n            LOGGER.exception('Could not create the Network Music Player node')\n",
+    "stop": "    def stop(self, *args, **kwargs):\n        import udi_interface\n        player = getattr(self, 'player', None)\n        if player is not None:\n            try:\n                player.shutdown()\n            except Exception as e:\n                udi_interface.LOGGER.error('Error stopping playback: %s', e)\n        udi_interface.LOGGER.info('Network Music stopped')\n",
+    "discover": "    def discover(self, *args, **kwargs):\n        import udi_interface\n        player = getattr(self, 'player', None)\n        if player is None:\n            udi_interface.LOGGER.warning('Rescan requested before the Network Music Player node exists')\n            return\n        player.rescan_async()\n",
+    "shortPoll": "    def shortPoll(self, *args, **kwargs):\n        player = getattr(self, 'player', None)\n        if player is not None:\n            player.poll()\n",
+    "longPoll": "    def longPoll(self, *args, **kwargs):\n        player = getattr(self, 'player', None)\n        if player is not None:\n            player.long_poll()\n",
+    "processConfig": "    def processConfig(self, *args, **kwargs):\n        pass\n",
+    "parameterHandler": "    def parameterHandler(self, params):\n        try:\n            self.music_params = dict(params) if params else {}\n        except Exception:\n            self.music_params = {}\n        player = getattr(self, 'player', None)\n        if player is not None:\n            player.settings_changed(self.music_params)\n",
+    "customParamHandler": "    def customParamHandler(self, *args, **kwargs):\n        pass\n"
+  },
+  "node_classes": {
+    "music_player": "'''Music player node for the eisy Network Music plugin.\n\nReads a music library from a network share (SMB / Windows file sharing, for example a Buffalo\nLinkStation) laid out as Artist / Album / songs, lets you pick an artist, album or song from\nlists on the eisy screen, and plays it with ffmpeg on the Bluetooth speaker (virtual_oss,\n/dev/dsp) or the USB-audio back jack (found by name in /dev/sndstat).\n\nEach song is first copied from the share to a small temporary file (the next song is copied while\nthe current one plays), and ffmpeg plays that file. That keeps pause, resume and skip simple:\nthey stop ffmpeg and start it again at a position (ffmpeg -ss), so the position is always known.\nOutput selection and the stray-ffmpeg protection follow the Podcast Player and Internet Radio\nplugins.\n'''\nimport hashlib\nimport json\nimport os\nimport random\nimport re\nimport shutil\nimport signal\nimport subprocess\nimport threading\nimport time\n\nimport udi_interface\n\ntry:\n    from smb.SMBConnection import SMBConnection\nexcept Exception:           # the library is installed by install.sh; tests can run without it\n    SMBConnection = None\n\nLOGGER = udi_interface.LOGGER\nNode = udi_interface.Node\n\nVERSION = '0.1.1'\nBT_DEVICE = '/dev/dsp'\nAUDIO_EXTS = ('.mp3', '.m4a', '.aac', '.flac', '.wav', '.ogg', '.oga', '.opus', '.wma', '.aif', '.aiff')\nSKIP_FOLDERS = {'system volume information', 'recycler', 'lost+found', 'sandisksecureaccess', 'trash'}\nMAX_ARTISTS = 1000                  # artists offered in the pick list\nMAX_ALBUMS = 100                    # albums offered for one artist\nMAX_LIST_TRACKS = 300               # songs offered in the song pick list\nMAX_SCAN_DEPTH = 4                  # folder levels below an artist folder that are searched\nREWIND_ON_RESUME = 2                # seconds to back up when resuming a paused song\nRESTART_IF_OVER = 3                 # Previous restarts the song when it has played more than this\nMAX_FAILS = 3                       # songs in a row that may fail before playback stops\nCACHE_KEEP = 3                      # copied songs kept in the temporary folder\nFLASH_SECONDS = 60\nREFRESH_HOURS = 24                  # the library is re-read this often while nothing is playing\n\n# Playback state (the ST driver)\nSTOPPED, PLAYING, STARTING, ERROR, NO_OUTPUT, PAUSED = 0, 1, 2, 3, 4, 5\nSTATE_TEXT = {0: 'Stopped', 1: 'Playing', 2: 'Starting', 3: 'Error', 4: 'No speaker found', 5: 'Paused'}\nOUT_AUTO, OUT_BT, OUT_JACK = 0, 1, 2\nOUT_NAMES = {0: 'Auto', 1: 'Bluetooth', 2: 'Back jack'}\nREP_OFF, REP_ALL, REP_ONE = 0, 1, 2\n# Library scan state (the SCAN_ST driver)\nSC_IDLE, SC_BUSY, SC_DONE, SC_FAIL, SC_SETUP = 0, 1, 2, 3, 4\nSC_TEXT = {0: 'Idle', 1: 'Reading Share', 2: 'Done', 3: 'Failed', 4: 'Not set up'}\n\n\n# ----------------------------------------------------------------- small helpers\n\ndef _to_int(v, default=None):\n    try:\n        return int(float(v))\n    except (TypeError, ValueError, OverflowError):\n        return default\n\n\ndef _cmd_value(command):\n    '''The value sent with a command (command['value'], else the first query value).'''\n    if not isinstance(command, dict):\n        return None\n    v = command.get('value')\n    if v is None:\n        q = command.get('query')\n        if isinstance(q, dict) and q:\n            v = next(iter(q.values()))\n    return v\n\n\ndef _clean_text(s):\n    s = re.sub(r'[\\x00-\\x1f\\x7f]+', ' ', str(s or ''))\n    return re.sub(r'\\s+', ' ', s).strip()\n\n\ndef label_safe(text):\n    '''Text as it is put into a label on the eisy screen (& becomes 'and', < > become parentheses).'''\n    s = str(text or '')\n    s = re.sub(r'\\s*&\\s*', ' and ', s)\n    s = s.replace('<', '(').replace('>', ')')\n    return re.sub(r'\\s+', ' ', s).strip()\n\n\ndef short_error(e):\n    return _clean_text(str(e) or e.__class__.__name__)[:120]\n\n\ndef flag(value, default=True):\n    s = str(value if value is not None else '').strip().lower()\n    if s in ('no', 'false', '0', 'off', 'n'):\n        return False\n    if s in ('yes', 'true', '1', 'on', 'y'):\n        return True\n    return default\n\n\ndef format_time(sec):\n    sec = max(0, int(sec or 0))\n    h, r = divmod(sec, 3600)\n    m, s = divmod(r, 60)\n    return '%d:%02d:%02d' % (h, m, s) if h else '%d:%02d' % (m, s)\n\n\ndef volume_to_gain(pct):\n    try:\n        pct = max(0, min(100, int(pct)))\n    except (TypeError, ValueError):\n        pct = 50\n    return round((pct / 100.0) ** 1.6, 4)\n\n\ndef natural_key(text):\n    '''Sort key that puts 'Song 2' before 'Song 10' and ignores upper/lower case.'''\n    parts = re.split(r'(\\d+)', str(text or '').lower())\n    return [int(p) if i % 2 else p for i, p in enumerate(parts)]\n\n\ndef artist_sort_key(name):\n    '''Artists sort without a leading 'The ' (so 'The Cure' sits under C).'''\n    s = re.sub(r'^the\\s+', '', str(name or '').strip().lower())\n    return natural_key(s)\n\n\ndef is_audio(name):\n    return str(name or '').lower().endswith(AUDIO_EXTS)\n\n\ndef skip_name(name):\n    '''Folders and files that are never music: hidden, system, recycle bins, resource forks.'''\n    n = str(name or '').strip().lower()\n    return (not n or n.startswith('.') or n.startswith('@') or n.startswith('$')\n            or n.startswith('#') or n in SKIP_FOLDERS)\n\n\ndef _join(base, name):\n    return base.rstrip('/') + '/' + name\n\n\ndef choice_editor(editor_id, labels, none_label='None'):\n    '''An editor with `none_label` as choice 0 and one named choice per entry (choice N = entry N-1).'''\n    names = {'0': none_label}\n    for i, text in enumerate(labels, 1):\n        names[str(i)] = label_safe('%d. %s' % (i, text or 'Untitled'))[:60]\n    return {'id': editor_id, 'ranges': [{'uom': '56', 'subset': ','.join(names.keys()), 'names': names}]}\n\n\ndef build_queue(tracks, start=0, shuffle=False, rng=random):\n    '''Return (queue, index). In order: the list itself, starting at `start`. Shuffled: the\n    chosen song first, then everything else in random order.'''\n    q = list(tracks)\n    if not q:\n        return [], -1\n    start = max(0, min(int(start or 0), len(q) - 1))\n    if not shuffle:\n        return q, start\n    first = q[start]\n    rest = q[:start] + q[start + 1:]\n    rng.shuffle(rest)\n    return [first] + rest, 0\n\n\ndef next_index(qi, n, repeat, auto):\n    '''Index of the song after `qi` in a queue of `n`, or None when the queue is over.\n    `auto` is True when the song ended by itself (Repeat One then replays it).'''\n    if n <= 0:\n        return None\n    if auto and repeat == REP_ONE:\n        return qi\n    if qi + 1 < n:\n        return qi + 1\n    if repeat in (REP_ALL, REP_ONE):\n        return 0\n    return None\n\n\n# ----------------------------------------------------------------- reading the share (SMB)\n\ndef smb_connect(host, user, password, timeout=15):\n    '''Open an SMB connection. No user name means guest access.'''\n    if SMBConnection is None:\n        raise RuntimeError('The pysmb library is not installed')\n    u = (user or '').strip()\n    logins = [(u, password or '')] if u else [('guest', ''), ('', '')]\n    last = 'could not connect'\n    for port, direct in ((445, True), (139, False)):\n        for name, pw in logins:\n            conn = SMBConnection(name, pw, 'eisy', host, use_ntlm_v2=True, is_direct_tcp=direct)\n            try:\n                if conn.connect(host, port, timeout=timeout):\n                    return conn\n                last = 'the storage refused the login'\n            except Exception as e:\n                last = short_error(e)\n                try:\n                    conn.close()\n                except Exception:\n                    pass\n                break               # nothing listening on this port: try the next one\n    raise RuntimeError(last)\n\n\ndef list_dir(conn, share, path):\n    '''[(name, is_dir)] for one folder, without . and ..'''\n    out = []\n    for f in conn.listPath(share, path):\n        if f.filename in ('.', '..'):\n            continue\n        out.append((f.filename, bool(f.isDirectory)))\n    return out\n\n\ndef _collect(conn, share, path, depth, out, rel=''):\n    for name, is_dir in list_dir(conn, share, path):\n        if skip_name(name):\n            continue\n        full = _join(path, name)\n        if is_dir:\n            if depth < MAX_SCAN_DEPTH:\n                _collect(conn, share, full, depth + 1, out, rel + name + '/')\n        elif is_audio(name):\n            out.append((rel + name, {'p': full, 'n': os.path.splitext(name)[0]}))\n\n\ndef scan_artist(conn, share, path):\n    '''The groups (albums) of one artist folder: songs lying loose in it, then one group per\n    subfolder (all songs below it, in order). Groups without songs are left out.'''\n    loose, groups = [], []\n    for name, is_dir in sorted(list_dir(conn, share, path), key=lambda e: natural_key(e[0])):\n        if skip_name(name):\n            continue\n        full = _join(path, name)\n        if is_dir:\n            items = []\n            _collect(conn, share, full, 2, items)\n            items.sort(key=lambda it: natural_key(it[0]))\n            if items:\n                groups.append({'name': name, 'tracks': [t for _, t in items]})\n        elif is_audio(name):\n            loose.append({'p': full, 'n': os.path.splitext(name)[0]})\n    if loose:\n        groups.insert(0, {'name': '(Songs)', 'tracks': loose})\n    return groups\n\n\ndef scan_library(conn, share, root='/'):\n    '''Read the whole library: {'artists': [{'name', 'groups': [{'name', 'tracks': [{'p','n'}]}]}], 'total', 'ts'}.'''\n    root = str(root or '').strip().strip('/\\\\').replace('\\\\', '/')\n    root = '/' + root if root else '/'\n    artists, loose = [], []\n    for name, is_dir in list_dir(conn, share, root):\n        if skip_name(name):\n            continue\n        full = _join(root, name)\n        if is_dir:\n            groups = scan_artist(conn, share, full)\n            if groups:\n                artists.append({'name': name, 'groups': groups})\n        elif is_audio(name):\n            loose.append({'p': full, 'n': os.path.splitext(name)[0]})\n    artists.sort(key=lambda a: artist_sort_key(a['name']))\n    if loose:\n        loose.sort(key=lambda t: natural_key(t['n']))\n        artists.append({'name': '(Loose songs)', 'groups': [{'name': '(Songs)', 'tracks': loose}]})\n    artists = artists[:MAX_ARTISTS]\n    total = sum(len(g['tracks']) for a in artists for g in a['groups'])\n    return {'artists': artists, 'total': total, 'ts': int(time.time())}\n\n\ndef valid_library(d):\n    '''True if `d` (read back from the saved cache) has the shape scan_library returns.'''\n    try:\n        for a in d['artists']:\n            if not isinstance(a['name'], str):\n                return False\n            for g in a['groups']:\n                for t in g['tracks']:\n                    if not isinstance(t['p'], str) or not isinstance(t['n'], str):\n                        return False\n        return isinstance(d['total'], int)\n    except (KeyError, TypeError):\n        return False\n\n\n# ----------------------------------------------------------------- playing\n\ndef find_ffmpeg():\n    for p in ('/usr/local/bin/ffmpeg', '/usr/bin/ffmpeg'):\n        if os.path.exists(p):\n            return p\n    return shutil.which('ffmpeg')\n\n\ndef find_ffprobe():\n    for p in ('/usr/local/bin/ffprobe', '/usr/bin/ffprobe'):\n        if os.path.exists(p):\n            return p\n    return shutil.which('ffprobe')\n\n\ndef probe_duration(path, exe=None, timeout=8):\n    '''Length of an audio file in seconds, or 0 if it cannot be found out.'''\n    exe = exe or find_ffprobe()\n    if not exe:\n        return 0\n    try:\n        out = subprocess.run([exe, '-v', 'error', '-show_entries', 'format=duration',\n                              '-of', 'default=noprint_wrappers=1:nokey=1', path],\n                             capture_output=True, text=True, timeout=timeout).stdout.strip()\n        return max(0, min(86400, int(float(out))))\n    except Exception:\n        return 0\n\n\ndef build_ffmpeg_cmd(ffmpeg, path, start, gain, dev, fmt='oss'):\n    '''The ffmpeg command line: play the local file from `start` seconds, with progress on stdout.'''\n    cmd = [ffmpeg, '-hide_banner', '-loglevel', 'error', '-nostats', '-protocol_whitelist', 'file']\n    if start and start >= 1:\n        cmd += ['-ss', str(int(start))]\n    cmd += ['-i', path, '-vn', '-af', 'volume@v=%s:eval=once' % gain,\n            '-ar', '48000', '-ac', '2', '-progress', 'pipe:1', '-f', fmt, dev]\n    return cmd\n\n\n# ----------------------------------------------------------------- sound output\n\ndef read_sndstat(path='/dev/sndstat'):\n    try:\n        with open(path, 'r') as f:\n            return f.read()\n    except OSError:\n        return ''\n\n\ndef find_bluetooth_device(sndstat=None, exists=os.path.exists):\n    '''/dev/dsp exists only while virtual_oss is serving a connected Bluetooth speaker.'''\n    text = read_sndstat() if sndstat is None else sndstat\n    if re.search(r'^dsp:\\s*<Virtual OSS>', text, re.M) and exists(BT_DEVICE):\n        return BT_DEVICE\n    return None\n\n\ndef find_jack_device(match, sndstat=None, exists=os.path.exists):\n    '''Find /dev/dspN for the sound card whose name contains `match`.'''\n    text = read_sndstat() if sndstat is None else sndstat\n    needle = (match or '').strip().lower()\n    if not needle:\n        return None\n    for m in re.finditer(r'^pcm(\\d+):\\s*<([^>]*)>', text, re.M):\n        if needle in m.group(2).lower():\n            dev = '/dev/dsp%s' % m.group(1)\n            if exists(dev):\n                return dev\n    return None\n\n\ndef resolve_output(mode, jack_match, sndstat=None, exists=os.path.exists):\n    '''Return (device_path_or_None, kind) for the requested output mode.'''\n    text = read_sndstat() if sndstat is None else sndstat\n    bt = find_bluetooth_device(text, exists)\n    jack = find_jack_device(jack_match, text, exists)\n    if mode == OUT_BT:\n        return (bt, OUT_BT)\n    if mode == OUT_JACK:\n        return (jack, OUT_JACK)\n    if bt:\n        return (bt, OUT_BT)\n    if jack:\n        return (jack, OUT_JACK)\n    return (None, OUT_AUTO)\n\n\n# ------------------------------------------- stray-ffmpeg protection (same as Podcast Player)\n#\n# ffmpeg runs in its own session so a stop can signal its whole group. If the plugin process\n# is killed, ffmpeg would otherwise keep playing: a tiny watchdog shell process per song\n# stops it when the plugin is gone, and a pid file lets the next start stop a leftover one.\n\nWATCHDOG_SH = '''\nparent=$1; child=$2; name=$3\nps -o command= -p \"$child\" 2>/dev/null | grep -q \"$name\" || exit 0\nwhile kill -0 \"$parent\" 2>/dev/null; do\n  kill -0 \"$child\" 2>/dev/null || exit 0\n  sleep 1\ndone\nkill -TERM -- \"-$child\" 2>/dev/null || kill -TERM \"$child\" 2>/dev/null\nsleep 2\nif kill -0 \"$child\" 2>/dev/null; then\n  kill -KILL -- \"-$child\" 2>/dev/null || kill -KILL \"$child\" 2>/dev/null\nfi\nexit 0\n'''\n\n\ndef spawn_watchdog(parent_pid, child_pid, name='ffmpeg', sh='/bin/sh'):\n    try:\n        wd = subprocess.Popen([sh, '-c', WATCHDOG_SH, 'sh', str(parent_pid), str(child_pid), name],\n                              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,\n                              stderr=subprocess.DEVNULL, close_fds=True, start_new_session=True)\n    except Exception as e:\n        LOGGER.warning('Could not start the ffmpeg watchdog: %s', e)\n        return None\n    threading.Thread(target=wd.wait, daemon=True).start()\n    return wd\n\n\ndef _pid_alive(pid):\n    try:\n        os.kill(pid, 0)\n    except ProcessLookupError:\n        return False\n    except PermissionError:\n        return True\n    except OSError:\n        return False\n    return True\n\n\ndef _signal_pid(pid, sig):\n    try:\n        os.killpg(pid, sig)\n        return True\n    except OSError:\n        pass\n    try:\n        os.kill(pid, sig)\n        return True\n    except OSError:\n        return False\n\n\ndef pid_is_ffmpeg(pid):\n    '''True only if pid is really an 'ffmpeg ... -f oss' process (guards against pid reuse).'''\n    try:\n        out = subprocess.run(['ps', '-o', 'command=', '-p', str(pid)], capture_output=True,\n                             text=True, timeout=5).stdout\n    except Exception:\n        return False\n    return 'ffmpeg' in out and '-f oss' in out\n\n\ndef reap_stale_ffmpeg(pid_file, is_ffmpeg=pid_is_ffmpeg):\n    '''Stop an ffmpeg left over from a previous run. Returns True if one was stopped.'''\n    try:\n        with open(pid_file, 'r') as f:\n            pid = int(f.read().strip())\n    except (OSError, ValueError):\n        pid = 0\n    stopped = False\n    if pid > 1 and pid != os.getpid() and _pid_alive(pid) and is_ffmpeg(pid):\n        for sig in (signal.SIGTERM, signal.SIGKILL):\n            if not _signal_pid(pid, sig):\n                break\n            stopped = True\n            for _ in range(30):\n                if not _pid_alive(pid):\n                    break\n                time.sleep(0.1)\n            if not _pid_alive(pid):\n                break\n    try:\n        os.remove(pid_file)\n    except OSError:\n        pass\n    return stopped\n\n\ndef load_json(path, default):\n    try:\n        with open(path, 'r') as f:\n            return json.load(f)\n    except (OSError, ValueError):\n        return default\n\n\ndef save_json(path, data):\n    tmp = path + '.tmp'\n    with open(tmp, 'w') as f:\n        json.dump(data, f)\n    os.replace(tmp, path)\n\n\n# ----------------------------------------------------------------- the node\n\nclass MusicPlayer(Node):\n    id = 'music_player'\n    drivers = [\n        {'driver': 'ST', 'value': 0, 'uom': 25, 'name': 'Playback'},\n        {'driver': 'ARTIST_NO', 'value': 0, 'uom': 56, 'name': 'Artist'},\n        {'driver': 'ALBUM_NO', 'value': 0, 'uom': 56, 'name': 'Album'},\n        {'driver': 'TRACK_NO', 'value': 0, 'uom': 56, 'name': 'Song'},\n        {'driver': 'NOW_NO', 'value': 0, 'uom': 56, 'name': 'Now Playing'},\n        {'driver': 'TRK_POS', 'value': 0, 'uom': 58, 'name': 'Position'},\n        {'driver': 'TRK_DUR', 'value': 0, 'uom': 58, 'name': 'Length'},\n        {'driver': 'SVOL', 'value': 50, 'uom': 51, 'name': 'Volume'},\n        {'driver': 'OUTPUT', 'value': 0, 'uom': 25, 'name': 'Output'},\n        {'driver': 'SHUFFLE', 'value': 0, 'uom': 25, 'name': 'Shuffle'},\n        {'driver': 'REPEAT', 'value': 0, 'uom': 25, 'name': 'Repeat'},\n        {'driver': 'SCAN_ST', 'value': 0, 'uom': 25, 'name': 'Music Library'},\n        {'driver': 'LIB_TRKS', 'value': 0, 'uom': 56, 'name': 'Songs in Library'},\n    ]\n\n    def __init__(self, poly, primary, address, name, ctrl):\n        super(MusicPlayer, self).__init__(poly, primary, address, name)\n        self._ctrl = ctrl\n        self._lock = threading.RLock()\n        self._push_lock = threading.Lock()\n        self._scan_lock = threading.Lock()\n        self._fetch_lock = threading.Lock()\n        self._editor_key = None\n        self._proc = None\n        self._token = 0             # identifies the running ffmpeg\n        self._gen = 0               # identifies the latest request to start a song\n        self._want = False          # the customer wants audio playing\n        self._pstate = STOPPED\n        self._active_kind = 0\n        self._launched = 0.0\n        self._restarts = 0\n        self._fails = 0\n        self._base = 0.0            # where the running ffmpeg started in the song (seconds)\n        self._pos = 0.0             # current position in the song (seconds)\n        self._dur = 0\n        self._lib = {'artists': [], 'total': 0, 'source': ''}\n        self._sel_artist = 0        # 1-based, 0 = none\n        self._sel_album = 0         # 1-based, 0 = all songs of the artist\n        self._sel_names = ('', '')  # artist and album names, to find the selection again after a rescan\n        self._queue = []\n        self._qi = -1\n        self._cur = None            # the song that is playing / paused: {p, n, a, g}\n        self._cache = {}            # share path -> {file, dur}\n        self._volume = 50\n        self._mode = OUT_AUTO\n        self._shuffle = False\n        self._repeat = REP_OFF\n        self._scan = SC_IDLE\n        self._scan_msg = None\n        self._last_scan = 0.0\n        self.host = ''\n        self.share = ''\n        self.user = ''\n        self.password = ''\n        self.folder = ''\n        self.skip_seconds = 30\n        self.jack_match = 'ATE1133'\n        pdir = getattr(ctrl, 'persist_dir', None) or os.path.join(os.getcwd(), 'persist')\n        self._cache_dir = os.path.join(pdir, 'songs')\n        for d in (pdir, self._cache_dir):\n            try:\n                os.makedirs(d, exist_ok=True)\n            except OSError as e:\n                LOGGER.error('Cannot create folder %s: %s', d, e)\n        self._state_file = os.path.join(pdir, 'music_state.json')\n        self._lib_file = os.path.join(pdir, 'library.json')\n        self._pid_file = os.path.join(pdir, 'ffmpeg.pid')\n\n    # ---- setup / settings / saved state\n    def setup(self, params):\n        try:\n            if reap_stale_ffmpeg(self._pid_file):\n                LOGGER.warning('Stopped an ffmpeg left running by the previous plugin process')\n        except Exception as e:\n            LOGGER.error('Could not check for a leftover ffmpeg: %s', e)\n        self._purge_cache()\n        self.apply_params(params)\n        self._load_state()\n        self._load_library_cache()\n        self._publish_lists()\n        self.update_drivers()\n        if self.configured():\n            self.rescan_async()\n\n    def configured(self):\n        return bool(self.host and self.share)\n\n    def _source_id(self):\n        return '%s|%s|%s' % (self.host.lower(), self.share.lower(), self.folder)\n\n    def apply_params(self, params):\n        '''Take in the settings. Returns True when the storage location or login changed.'''\n        params = params or {}\n        old = (self.host, self.share, self.user, self.password, self.folder)\n        self.host = str(params.get('NAS_HOST') or '').strip()\n        self.share = str(params.get('SHARE_NAME') or '').strip().strip('/\\\\')\n        self.user = str(params.get('NAS_USER') or '').strip()\n        self.password = str(params.get('NAS_PASSWORD') or '')\n        self.folder = str(params.get('MUSIC_FOLDER') or '').strip().strip('/\\\\').replace('\\\\', '/')\n        self.skip_seconds = max(5, min(300, _to_int(params.get('SKIP_SECONDS'), 30) or 30))\n        self.jack_match = str(params.get('JACK_NAME_MATCH') or 'ATE1133').strip()\n        LOGGER.info('Settings: host=%s share=%r folder=%r user=%s skip=%d jack=%r',\n                    self.host or '(empty)', self.share, self.folder, self.user or '(guest)',\n                    self.skip_seconds, self.jack_match)\n        changed = old != (self.host, self.share, self.user, self.password, self.folder)\n        if self.configured():\n            self._clear_notice('music_setup')\n        else:\n            self._notice('music_setup', 'Enter NAS_HOST (the address of your NAS or computer) and SHARE_NAME '\n                                        '(the shared folder with your music) in the plugin settings.')\n            self._scan = SC_SETUP\n        return changed\n\n    def settings_changed(self, params):\n        '''Called when the customer saves new settings after startup.'''\n        if self.apply_params(params):\n            with self._lock:\n                self._lib = {'artists': [], 'total': 0, 'source': ''}\n                self._sel_artist = self._sel_album = 0\n            self._publish_lists()\n            self.update_drivers()\n            if self.configured():\n                self.rescan_async()\n\n    def _load_state(self):\n        d = load_json(self._state_file, {})\n        if not isinstance(d, dict):\n            d = {}\n        with self._lock:\n            self._volume = max(0, min(100, _to_int(d.get('volume'), 50)))\n            m = _to_int(d.get('output'), OUT_AUTO)\n            self._mode = m if m in (OUT_AUTO, OUT_BT, OUT_JACK) else OUT_AUTO\n            self._shuffle = bool(d.get('shuffle'))\n            r = _to_int(d.get('repeat'), REP_OFF)\n            self._repeat = r if r in (REP_OFF, REP_ALL, REP_ONE) else REP_OFF\n            names = d.get('selection')\n            if isinstance(names, list) and len(names) == 2:\n                self._sel_names = (str(names[0] or ''), str(names[1] or ''))\n            cur = d.get('current')\n            if isinstance(cur, dict) and isinstance(cur.get('p'), str):\n                self._cur = {'p': cur['p'], 'n': str(cur.get('n') or ''), 'a': str(cur.get('a') or ''),\n                             'g': str(cur.get('g') or '')}\n                self._pos = float(max(0, _to_int(d.get('pos'), 0) or 0))\n\n    def _save_state(self):\n        with self._lock:\n            data = {'volume': self._volume, 'output': self._mode, 'shuffle': self._shuffle,\n                    'repeat': self._repeat, 'selection': list(self._sel_names),\n                    'current': self._cur, 'pos': int(self._pos)}\n            try:\n                save_json(self._state_file, data)\n            except (OSError, TypeError, ValueError) as e:\n                LOGGER.error('Could not save the music state: %s', e)\n\n    def _load_library_cache(self):\n        d = load_json(self._lib_file, None)\n        if not isinstance(d, dict) or d.get('source') != self._source_id() or not valid_library(d):\n            return\n        with self._lock:\n            self._lib = d\n            self._scan = SC_DONE\n            self._restore_selection()\n\n    def _save_library_cache(self):\n        with self._lock:\n            lib = dict(self._lib)\n        try:\n            save_json(self._lib_file, lib)\n        except (OSError, TypeError, ValueError) as e:\n            LOGGER.error('Could not save the library list: %s', e)\n\n    def _write_pid(self, pid):\n        try:\n            with open(self._pid_file, 'w') as f:\n                f.write(str(pid))\n        except OSError as e:\n            LOGGER.warning('Could not write %s: %s', self._pid_file, e)\n\n    def _clear_pid(self, pid):\n        try:\n            with open(self._pid_file, 'r') as f:\n                if f.read().strip() != str(pid):\n                    return\n            os.remove(self._pid_file)\n        except OSError:\n            pass\n\n    # ---- drivers / notices / editors\n    def _set(self, driver, value, text=None, force=False):\n        try:\n            kw = {}\n            if text:\n                kw['text'] = text\n            if force:\n                kw['force'] = True\n            self.setDriver(driver, value, **kw)\n        except TypeError:\n            self.setDriver(driver, value)\n        except Exception as e:\n            LOGGER.error('setDriver %s failed: %s', driver, e)\n\n    def _set_st(self):\n        text = STATE_TEXT.get(self._pstate)\n        if self._pstate == PLAYING and self._active_kind in OUT_NAMES:\n            text = 'Playing on %s' % OUT_NAMES[self._active_kind]\n        self._set('ST', self._pstate, text)\n\n    def _set_state(self, st):\n        self._pstate = st\n        self._set_st()\n\n    def _set_scan(self, state, msg=None):\n        self._scan = state\n        self._scan_msg = msg\n        self._set('SCAN_ST', state, msg or SC_TEXT.get(state), force=True)\n\n    def _set_pos(self):\n        self._set('TRK_POS', int(self._pos), format_time(self._pos))\n\n    def _artist(self, i):\n        arts = self._lib['artists']\n        return arts[i - 1] if 1 <= i <= len(arts) else None\n\n    def _groups_of(self, artist):\n        '''The albums offered for an artist. An artist with a single group has none to choose from.'''\n        if not artist or len(artist['groups']) < 2:\n            return []\n        return artist['groups'][:MAX_ALBUMS]\n\n    def _tracks_of(self, ai, bi):\n        '''Songs of artist ai (1-based), album bi (1-based, 0 = every album), each with artist and album names.'''\n        a = self._artist(ai)\n        if not a:\n            return []\n        groups = self._groups_of(a)\n        if bi and 1 <= bi <= len(groups):\n            use = [groups[bi - 1]]\n        else:\n            use = a['groups']\n        return [{'p': t['p'], 'n': t['n'], 'a': a['name'], 'g': g['name']} for g in use for t in g['tracks']]\n\n    def _all_tracks(self):\n        return [{'p': t['p'], 'n': t['n'], 'a': a['name'], 'g': g['name']}\n                for a in self._lib['artists'] for g in a['groups'] for t in g['tracks']]\n\n    def _restore_selection(self):\n        '''Find the saved artist/album again by name (lock held). Numbers move when the library changes.'''\n        an, bn = self._sel_names\n        self._sel_artist = self._sel_album = 0\n        if not an:\n            return\n        for i, a in enumerate(self._lib['artists'], 1):\n            if a['name'] == an:\n                self._sel_artist = i\n                for j, g in enumerate(self._groups_of(a), 1):\n                    if g['name'] == bn:\n                        self._sel_album = j\n                break\n\n    def _remember_selection(self):\n        a = self._artist(self._sel_artist)\n        g = None\n        if a and self._sel_album:\n            groups = self._groups_of(a)\n            if 1 <= self._sel_album <= len(groups):\n                g = groups[self._sel_album - 1]\n        self._sel_names = (a['name'] if a else '', g['name'] if g else '')\n\n    def _cur_title(self):\n        c = self._cur\n        if not c:\n            return None\n        return label_safe('%s - %s' % (c['a'], c['n']) if c.get('a') else c['n'])[:90]\n\n    def _cur_track_no(self):\n        '''Position of the playing song in the current selection's song list (0 = not in it).'''\n        c = self._cur\n        if not c:\n            return 0\n        for i, t in enumerate(self._tracks_of(self._sel_artist, self._sel_album)[:MAX_LIST_TRACKS], 1):\n            if t['p'] == c['p']:\n                return i\n        return 0\n\n    def _update_selection_drivers(self):\n        a = self._artist(self._sel_artist)\n        groups = self._groups_of(a)\n        album = groups[self._sel_album - 1] if (self._sel_album and 1 <= self._sel_album <= len(groups)) else None\n        self._set('ARTIST_NO', self._sel_artist if a else 0, a['name'][:80] if a else None)\n        self._set('ALBUM_NO', self._sel_album if album else 0, album['name'][:80] if album else 'All songs')\n        n = self._cur_track_no()\n        tracks = self._tracks_of(self._sel_artist, self._sel_album)\n        self._set('TRACK_NO', n, tracks[n - 1]['n'][:80] if n else None)\n\n    def _update_now(self):\n        n = self._qi + 1 if (self._cur and 0 <= self._qi < len(self._queue)) else 0\n        self._set('NOW_NO', n, self._cur_title() if self._cur else None)\n        self._set('TRK_DUR', int(self._dur or 0))\n        self._set_pos()\n        self._update_selection_drivers()\n\n    def update_drivers(self):\n        with self._lock:\n            self._set_st()\n            self._update_now()\n            self._set('SVOL', self._volume)\n            self._set('OUTPUT', self._mode)\n            self._set('SHUFFLE', 1 if self._shuffle else 0)\n            self._set('REPEAT', self._repeat)\n            self._set('SCAN_ST', self._scan, self._scan_msg or SC_TEXT.get(self._scan))\n            self._set('LIB_TRKS', int(self._lib.get('total') or 0))\n\n    def _notice(self, key, text):\n        try:\n            self.poly.Notices[key] = text\n        except Exception as e:\n            LOGGER.warning('Notice failed: %s', e)\n\n    def _clear_notice(self, key):\n        try:\n            self.poly.Notices.delete(key)\n        except Exception:\n            pass\n\n    def _flash(self, key, text, seconds=FLASH_SECONDS):\n        '''A short message on the configuration page that clears itself.'''\n        self._notice(key, text)\n        t = threading.Timer(seconds, self._clear_notice, (key,))\n        t.daemon = True\n        t.start()\n\n    def _editors(self):\n        a = self._artist(self._sel_artist)\n        albums = [g['name'] for g in self._groups_of(a)]\n        tracks = [t['n'] for t in self._tracks_of(self._sel_artist, self._sel_album)[:MAX_LIST_TRACKS]]\n        return [choice_editor('ed_artist_sel', [x['name'] for x in self._lib['artists']]),\n                choice_editor('ed_album_sel', albums, 'All songs'),\n                choice_editor('ed_track_sel', tracks)]\n\n    def _publish_lists(self):\n        with self._lock:\n            editors = self._editors()\n            key = json.dumps(editors, sort_keys=True)\n            if key == self._editor_key:\n                return\n            self._editor_key = key\n        # updateJsonProfile(waitResponse) blocks, so never run it on the caller's thread.\n        threading.Thread(target=self._send_editors, args=(editors, key), daemon=True).start()\n\n    def _send_editors(self, editors, key):\n        with self._push_lock:\n            try:\n                resp = self.poly.updateJsonProfile({'editors': editors}, {'waitResponse': True})\n                LOGGER.info('Choices updated: %s', resp)\n            except Exception as e:\n                LOGGER.warning('Could not update the music choices: %s', e)\n                with self._lock:\n                    if self._editor_key == key:\n                        self._editor_key = None\n\n    # ---- reading the library\n    def rescan_async(self):\n        if not self.configured():\n            self._flash('music_info', 'Enter NAS_HOST and SHARE_NAME in the plugin settings first.')\n            return\n        threading.Thread(target=self._scan_worker, daemon=True).start()\n\n    def _scan_worker(self):\n        if not self._scan_lock.acquire(blocking=False):\n            return                  # a scan is already running\n        try:\n            with self._lock:\n                self._set_scan(SC_BUSY)\n            conn = None\n            try:\n                conn = smb_connect(self.host, self.user, self.password)\n                root = self.folder\n                lib = scan_library(conn, self.share, root)\n            except Exception as e:\n                msg = short_error(e)\n                LOGGER.error('Could not read the music library from the share: %s', msg)\n                with self._lock:\n                    self._set_scan(SC_FAIL, 'Failed: %s' % msg[:60])\n                self._notice('music_scan', 'Could not read the music share (%s). Check NAS_HOST, SHARE_NAME and '\n                                           'that the storage is on; the saved library list is still in use.' % msg)\n                return\n            finally:\n                if conn is not None:\n                    try:\n                        conn.close()\n                    except Exception:\n                        pass\n            lib['source'] = self._source_id()\n            with self._lock:\n                self._lib = lib\n                self._last_scan = time.time()\n                self._restore_selection()\n                self._remember_selection()\n                self._set_scan(SC_DONE)\n                self._set('LIB_TRKS', int(lib['total']))\n                if lib['total'] == 0:\n                    self._notice('music_scan', 'The share was read, but no music files were found in it. '\n                                               'Check SHARE_NAME and MUSIC_FOLDER.')\n                else:\n                    self._clear_notice('music_scan')\n                self._update_selection_drivers()\n            LOGGER.info('Library read: %d artists, %d songs', len(lib['artists']), lib['total'])\n            self._save_library_cache()\n            self._publish_lists()\n        finally:\n            self._scan_lock.release()\n\n    # ---- copying songs from the share\n    def _purge_cache(self, keep=()):\n        try:\n            names = os.listdir(self._cache_dir)\n        except OSError:\n            return\n        for n in names:\n            if n in keep:\n                continue\n            try:\n                os.remove(os.path.join(self._cache_dir, n))\n            except OSError:\n                pass\n\n    def _trim_cache(self):\n        '''Keep only the newest few copied songs (never the one that is playing).'''\n        with self._lock:\n            cur = self._cur['p'] if self._cur else None\n            while len(self._cache) > CACHE_KEEP:\n                victim = next((k for k in self._cache if k != cur), None)\n                if victim is None:\n                    break\n                ent = self._cache.pop(victim)\n                try:\n                    os.remove(ent['file'])\n                except OSError:\n                    pass\n\n    def _fetch(self, track):\n        '''Copy a song from the share (or find the copy already made). Returns {file, dur}. Blocks.'''\n        key = track['p']\n        with self._fetch_lock:\n            with self._lock:\n                ent = self._cache.get(key)\n            if ent and os.path.exists(ent['file']):\n                return ent\n            ext = os.path.splitext(key)[1].lower() or '.mp3'\n            dest = os.path.join(self._cache_dir, hashlib.md5(key.encode('utf-8')).hexdigest()[:12] + ext)\n            part = dest + '.part'\n            conn = smb_connect(self.host, self.user, self.password)\n            try:\n                with open(part, 'wb') as f:\n                    conn.retrieveFile(self.share, key, f, timeout=60)\n            except Exception:\n                try:\n                    os.remove(part)\n                except OSError:\n                    pass\n                raise\n            finally:\n                try:\n                    conn.close()\n                except Exception:\n                    pass\n            os.replace(part, dest)\n            ent = {'file': dest, 'dur': probe_duration(dest)}\n            with self._lock:\n                self._cache[key] = ent\n            self._trim_cache()\n            return ent\n\n    def _prefetch(self, gen):\n        '''While a song plays, copy the one that follows it.'''\n        with self._lock:\n            if gen != self._gen or not self._queue:\n                return\n            n = next_index(self._qi, len(self._queue), self._repeat, True)\n            nxt = dict(self._queue[n]) if n is not None else None\n        if not nxt:\n            return\n        try:\n            self._fetch(nxt)\n        except Exception as e:\n            LOGGER.debug('Could not copy the next song ahead of time: %s', e)\n\n    # ---- playing\n    def _kill_proc(self):\n        with self._lock:\n            proc = self._proc\n            self._proc = None\n            self._token += 1\n        if proc is None:\n            return\n        try:\n            if proc.stdin:\n                proc.stdin.close()\n        except Exception:\n            pass\n        if proc.poll() is None:\n            for sig, wait in ((signal.SIGTERM, 2.0), (signal.SIGKILL, 2.0)):\n                try:\n                    os.killpg(proc.pid, sig)\n                except ProcessLookupError:\n                    break\n                except Exception:\n                    try:\n                        proc.send_signal(sig)\n                    except Exception:\n                        pass\n                try:\n                    proc.wait(timeout=wait)\n                    break\n                except subprocess.TimeoutExpired:\n                    continue\n        self._clear_pid(proc.pid)\n\n    def _launch(self):\n        '''(Re)start the current song at the current position (lock held). The song is copied\n        from the share in a worker thread, so this returns at once.'''\n        self._kill_proc()\n        self._gen += 1\n        gen = self._gen\n        track, start = dict(self._cur), float(self._pos)\n        self._set_state(STARTING)\n        self._update_now()\n        threading.Thread(target=self._launch_worker, args=(gen, track, start), daemon=True).start()\n\n    def _launch_worker(self, gen, track, start):\n        try:\n            ent = self._fetch(track)\n        except Exception as e:\n            LOGGER.error('Could not copy \"%s\" from the share: %s', track.get('n'), short_error(e))\n            self._on_bad_song(gen, 'Could not get \"%s\" from the share: %s' % (track.get('n'), short_error(e)))\n            return\n        with self._lock:\n            if gen != self._gen or not self._want:\n                return\n            dev, kind = resolve_output(self._mode, self.jack_match)\n            if not dev:\n                self._active_kind = 0\n                self._set_state(NO_OUTPUT)\n                if self._mode == OUT_BT:\n                    why = 'No Bluetooth speaker is connected.'\n                elif self._mode == OUT_JACK:\n                    why = 'The back earphone jack (USB audio) was not found.'\n                else:\n                    why = 'No Bluetooth speaker is connected and the back jack was not found.'\n                self._notice('music_output', why + ' Playback will resume automatically when one appears.')\n                return\n            self._clear_notice('music_output')\n            ffmpeg = find_ffmpeg()\n            if not ffmpeg:\n                self._want = False\n                self._set_state(ERROR)\n                self._notice('music_stream', 'ffmpeg was not found on this system.')\n                return\n            cmd = build_ffmpeg_cmd(ffmpeg, ent['file'], start, volume_to_gain(self._volume), dev)\n            try:\n                proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,\n                                        stderr=subprocess.PIPE, close_fds=True, start_new_session=True)\n            except Exception as e:\n                LOGGER.error('Could not start ffmpeg: %s', e)\n                self._want = False\n                self._set_state(ERROR)\n                self._notice('music_stream', 'Could not start playback: %s' % e)\n                return\n            self._proc = proc\n            self._write_pid(proc.pid)\n            spawn_watchdog(os.getpid(), proc.pid)\n            self._token += 1\n            token = self._token\n            base = self._base = float(start)\n            self._pos = float(start)\n            self._dur = ent.get('dur') or 0\n            self._active_kind = kind\n            self._launched = time.time()\n            self._set_state(STARTING)\n            self._update_now()\n            LOGGER.info('Playing \"%s\" from %s on %s (%s)', track.get('n'), format_time(base), dev, OUT_NAMES.get(kind))\n        threading.Thread(target=self._watch_progress, args=(proc, token, base), daemon=True).start()\n        threading.Thread(target=self._watch, args=(proc, token), daemon=True).start()\n        t = threading.Timer(2.0, self._mark_playing, (token,))\n        t.daemon = True\n        t.start()\n        threading.Thread(target=self._prefetch, args=(gen,), daemon=True).start()\n\n    def _watch_progress(self, proc, token, base):\n        '''Read ffmpeg's -progress lines: out_time_us is how far into the run it is.'''\n        try:\n            for raw in proc.stdout:\n                line = raw.decode('utf-8', 'replace').strip()\n                if line.startswith('out_time_us='):\n                    us = _to_int(line.split('=', 1)[1])\n                    if us is None or us < 0:\n                        continue\n                    with self._lock:\n                        if token != self._token:\n                            return\n                        self._pos = base + us / 1e6\n        except Exception:\n            pass\n\n    def _watch(self, proc, token):\n        tail = []\n        try:\n            for raw in proc.stderr:\n                line = raw.decode('utf-8', 'replace').strip()\n                if line:\n                    tail = (tail + [line])[-8:]\n                    LOGGER.debug('ffmpeg: %s', line)\n        except Exception:\n            pass\n        rc = proc.wait()\n        self._clear_pid(proc.pid)\n        self._on_exit(token, rc, list(tail))\n\n    def _mark_playing(self, token):\n        with self._lock:\n            if token == self._token and self._proc is not None and self._proc.poll() is None:\n                self._clear_notice('music_stream')\n                self._set_state(PLAYING)\n\n    def _on_exit(self, token, rc, tail):\n        with self._lock:\n            if token != self._token:\n                return              # stopped, paused or replaced on purpose\n            self._proc = None\n            if not self._want:\n                self._set_state(STOPPED)\n                return\n            if rc == 0:\n                self._song_done()\n                return\n            played = self._pos - self._base\n            last = tail[-1] if tail else 'exit code %s' % rc\n            gen = self._gen\n            if played < 1:\n                bad = True          # nothing played: the file itself is the problem\n            else:\n                bad = False\n                if time.time() - self._launched > 60:\n                    self._restarts = 0\n                self._restarts += 1\n                n = self._restarts\n        if bad:\n            LOGGER.warning('Could not play this song (rc=%s): %s', rc, last)\n            self._on_bad_song(gen, 'Could not play \"%s\": %s' % ((self._cur or {}).get('n'), last))\n            return\n        LOGGER.warning('Song stopped early (rc=%s, attempt %d): %s', rc, n, last)\n        if n <= 3:\n            with self._lock:\n                self._set_state(STARTING)\n            time.sleep(3)\n            with self._lock:\n                if self._token != token or not self._want or self._proc is not None or gen != self._gen:\n                    return\n                self._launch()      # carries on from the last known position\n        else:\n            with self._lock:\n                self._want = False\n                self._active_kind = 0\n                self._set_state(ERROR)\n                self._notice('music_stream', 'The song stopped and could not be restarted: %s' % last)\n            self._save_state()\n\n    def _on_bad_song(self, gen, message):\n        '''A song could not be fetched or played: skip to the next one, or give up after a few in a row.'''\n        with self._lock:\n            if gen != self._gen or not self._want:\n                return\n            self._fails += 1\n            nxt = next_index(self._qi, len(self._queue), REP_OFF if self._repeat == REP_OFF else REP_ALL, False)\n            if self._fails > MAX_FAILS or nxt is None:\n                self._want = False\n                self._active_kind = 0\n                self._set_state(ERROR)\n                self._notice('music_stream', message)\n                self._save_state()\n                return\n            self._notice('music_stream', message + ' Skipping to the next song.')\n            self._qi = nxt\n            self._cur = self._queue[nxt]\n            self._pos = 0.0\n            self._launch()\n\n    def _song_done(self):\n        '''The song played to its end (lock held).'''\n        self._fails = 0\n        self._restarts = 0\n        n = len(self._queue)\n        nxt = next_index(self._qi, n, self._repeat, True)\n        if nxt is not None and n > 1 and nxt == 0 and self._qi + 1 >= n and self._shuffle and self._repeat == REP_ALL:\n            first = self._queue[self._qi]\n            random.shuffle(self._queue)\n            if self._queue[0]['p'] == first['p'] and n > 1:\n                self._queue.append(self._queue.pop(0))    # do not play the same song twice in a row\n        if nxt is None:\n            self._want = False\n            self._active_kind = 0\n            self._pos = 0.0\n            self._set_state(STOPPED)\n            self._update_now()\n            self._save_state()\n            return\n        self._qi = nxt\n        self._cur = self._queue[nxt]\n        self._pos = 0.0\n        self._save_state()\n        self._launch()\n\n    def _send_volume(self):\n        with self._lock:\n            proc = self._proc\n            gain = volume_to_gain(self._volume)\n        if proc is not None and proc.poll() is None and proc.stdin:\n            try:\n                proc.stdin.write(('cvolume@v -1 volume %s\\n' % gain).encode())\n                proc.stdin.flush()\n            except Exception as e:\n                LOGGER.warning('Live volume change failed: %s', e)\n\n    def poll(self):\n        '''Called from the controller's short poll.'''\n        with self._lock:\n            playing = self._pstate == PLAYING\n            if playing:\n                self._set_pos()\n            want = self._want\n            waiting = self._pstate == NO_OUTPUT\n            bt_gone = (self._active_kind == OUT_BT and self._proc is not None\n                       and find_bluetooth_device() is None)\n        if playing:\n            self._save_state()\n        if not want:\n            return\n        if waiting:\n            with self._lock:\n                if self._cur is not None:\n                    self._launch()\n        elif bt_gone:\n            LOGGER.warning('Bluetooth speaker went away; restarting on the available output')\n            with self._lock:\n                if self._cur is not None:\n                    self._launch()\n\n    def long_poll(self):\n        '''Called from the controller's long poll: read the library again if it is empty or old.'''\n        with self._lock:\n            idle = not self._want\n            empty = not self._lib['artists']\n            stale = (time.time() - self._last_scan) > REFRESH_HOURS * 3600\n        if self.configured() and idle and (empty or stale):\n            self.rescan_async()\n\n    def shutdown(self):\n        with self._lock:\n            self._want = False\n            self._gen += 1\n        self._kill_proc()\n        self._save_state()\n        self._purge_cache()\n\n    # ---- starting things\n    def _start_tracks(self, tracks, start=0, shuffle=None):\n        '''Play `tracks` from index `start` (lock held).'''\n        if not tracks:\n            self._flash('music_info', 'There are no songs to play there.')\n            return\n        sh = self._shuffle if shuffle is None else shuffle\n        self._queue, self._qi = build_queue(tracks, start, sh)\n        self._cur = self._queue[self._qi]\n        self._pos = 0.0\n        self._want = True\n        self._restarts = 0\n        self._fails = 0\n        self._save_state()\n        self._launch()\n\n    def _ensure_queue(self):\n        '''Make sure the queue holds the current song (lock held), for example after a restart.'''\n        cur = self._cur\n        if not cur:\n            return\n        if self._queue and 0 <= self._qi < len(self._queue) and self._queue[self._qi]['p'] == cur['p']:\n            return\n        tracks = self._tracks_of(self._sel_artist, self._sel_album)\n        idx = next((i for i, t in enumerate(tracks) if t['p'] == cur['p']), -1)\n        if idx >= 0:\n            self._queue, self._qi = build_queue(tracks, idx, self._shuffle)\n        else:\n            self._queue, self._qi = [cur], 0\n\n    # ---- commands\n    def cmd_play(self, command=None):\n        with self._lock:\n            if self._pstate in (PLAYING, STARTING):\n                return\n            if self._cur is None:\n                tracks = self._tracks_of(self._sel_artist, self._sel_album)\n                if not tracks:\n                    self._flash('music_info', 'Pick an artist (and album) first, or use Shuffle Whole Library.')\n                    return\n                self._start_tracks(tracks, 0)\n                return\n            self._ensure_queue()\n            if self._pstate == PAUSED:\n                self._pos = max(0.0, self._pos - REWIND_ON_RESUME)\n            self._want = True\n            self._restarts = 0\n            self._fails = 0\n            self._launch()\n\n    def cmd_pause(self, command=None):\n        with self._lock:\n            if self._pstate not in (PLAYING, STARTING):\n                return\n            self._want = False\n            self._gen += 1\n            self._kill_proc()\n            self._set_state(PAUSED)\n            self._set_pos()\n        self._save_state()\n\n    def cmd_play_pause(self, command=None):\n        with self._lock:\n            active = self._pstate in (PLAYING, STARTING)\n        if active:\n            self.cmd_pause(command)\n        else:\n            self.cmd_play(command)\n\n    def cmd_stop(self, command=None):\n        with self._lock:\n            self._want = False\n            self._gen += 1\n            self._kill_proc()\n            self._pos = 0.0\n            self._active_kind = 0\n            self._set_state(STOPPED)\n            self._set_pos()\n        self._save_state()\n\n    def _step(self, delta):\n        with self._lock:\n            if self._cur is None:\n                self._flash('music_info', 'Nothing is playing. Pick something and press Play first.')\n                return\n            self._ensure_queue()\n            j = self._qi + delta\n            if j < 0:\n                j = 0                       # Previous on the first song starts it again\n            if j >= len(self._queue):\n                if self._repeat == REP_OFF:\n                    self._flash('music_info', 'That was the last song in the list.')\n                    return\n                j = 0\n            self._qi = j\n            self._cur = self._queue[j]\n            self._pos = 0.0\n            self._want = True\n            self._restarts = 0\n            self._fails = 0\n            self._save_state()\n            self._launch()\n\n    def cmd_next(self, command=None):\n        self._step(1)\n\n    def cmd_prev(self, command=None):\n        with self._lock:\n            if self._cur is not None and self._pos > RESTART_IF_OVER:\n                self._ensure_queue()\n                self._pos = 0.0\n                self._want = True\n                self._launch()\n                return\n        self._step(-1)\n\n    def _seek(self, delta):\n        with self._lock:\n            if self._cur is None:\n                self._flash('music_info', 'Nothing to skip in: play a song first.')\n                return\n            self._pos = float(max(0.0, self._pos + delta))\n            if self._want:\n                self._restarts = 0\n                self._launch()              # carries on from the new position\n            else:\n                self._set_pos()\n        self._save_state()\n\n    def cmd_skip_fwd(self, command=None):\n        self._seek(self.skip_seconds)\n\n    def cmd_skip_back(self, command=None):\n        self._seek(-self.skip_seconds)\n\n    def cmd_restart(self, command=None):\n        with self._lock:\n            if self._cur is None:\n                self._flash('music_info', 'Nothing to restart: play a song first.')\n                return\n            self._ensure_queue()\n            self._pos = 0.0\n            self._want = True\n            self._restarts = 0\n            self._launch()\n\n    def cmd_set_artist(self, command=None):\n        n = _to_int(_cmd_value(command), 0)\n        with self._lock:\n            if n is None or not 0 <= n <= len(self._lib['artists']):\n                self._flash('music_info', 'Choose an artist from the list (use Rescan Library if the list is empty).')\n                return\n            self._sel_artist, self._sel_album = n, 0\n            self._remember_selection()\n            self._update_selection_drivers()\n        self._publish_lists()\n        self._save_state()\n\n    def cmd_set_album(self, command=None):\n        n = _to_int(_cmd_value(command), 0)\n        with self._lock:\n            a = self._artist(self._sel_artist)\n            if not a:\n                self._flash('music_info', 'Pick an artist first.')\n                return\n            if n is None or not 0 <= n <= len(self._groups_of(a)):\n                self._flash('music_info', 'Choose an album from the list.')\n                return\n            self._sel_album = n\n            self._remember_selection()\n            self._update_selection_drivers()\n        self._publish_lists()\n        self._save_state()\n\n    def cmd_set_track(self, command=None):\n        n = _to_int(_cmd_value(command), 0)\n        with self._lock:\n            tracks = self._tracks_of(self._sel_artist, self._sel_album)[:MAX_LIST_TRACKS]\n            if n is None or not 1 <= n <= len(tracks):\n                self._flash('music_info', 'Choose a song from the list (pick an artist first).')\n                return\n            self._start_tracks(self._tracks_of(self._sel_artist, self._sel_album), n - 1)\n\n    def cmd_play_artist(self, command=None):\n        n = _to_int(_cmd_value(command), 0)\n        with self._lock:\n            if n is None or not 1 <= n <= len(self._lib['artists']):\n                self._flash('music_info', 'Choose an artist from the list.')\n                return\n            self._sel_artist, self._sel_album = n, 0\n            self._remember_selection()\n            self._start_tracks(self._tracks_of(n, 0), 0)\n        self._publish_lists()\n\n    def cmd_play_album(self, command=None):\n        n = _to_int(_cmd_value(command), 0)\n        with self._lock:\n            a = self._artist(self._sel_artist)\n            if not a:\n                self._flash('music_info', 'Pick an artist first.')\n                return\n            if n is None or not 0 <= n <= len(self._groups_of(a)):\n                self._flash('music_info', 'Choose an album from the list.')\n                return\n            self._sel_album = n\n            self._remember_selection()\n            self._start_tracks(self._tracks_of(self._sel_artist, n), 0)\n        self._publish_lists()\n\n    def cmd_play_all(self, command=None):\n        with self._lock:\n            tracks = self._all_tracks()\n            if not tracks:\n                self._flash('music_info', 'The library is empty. Use Rescan Library.')\n                return\n            self._start_tracks(tracks, random.randrange(len(tracks)), shuffle=True)\n\n    def cmd_volume(self, command=None):\n        v = _to_int(_cmd_value(command))\n        if v is None:\n            return\n        with self._lock:\n            self._volume = max(0, min(100, v))\n            self._set('SVOL', self._volume)\n        self._save_state()\n        self._send_volume()\n\n    def cmd_output(self, command=None):\n        m = _to_int(_cmd_value(command))\n        if m not in OUT_NAMES:\n            return\n        with self._lock:\n            self._mode = m\n            self._set('OUTPUT', m)\n            active = self._want and self._cur is not None\n            if active:\n                self._launch()\n        self._save_state()\n\n    def cmd_shuffle(self, command=None):\n        v = _to_int(_cmd_value(command))\n        if v not in (0, 1):\n            return\n        with self._lock:\n            self._shuffle = bool(v)\n            self._set('SHUFFLE', v)\n        self._save_state()\n\n    def cmd_repeat(self, command=None):\n        v = _to_int(_cmd_value(command))\n        if v not in (REP_OFF, REP_ALL, REP_ONE):\n            return\n        with self._lock:\n            self._repeat = v\n            self._set('REPEAT', v)\n        self._save_state()\n\n    def cmd_rescan(self, command=None):\n        self.rescan_async()\n\n    commands = {\n        'PLAY': cmd_play, 'PLAYPAUSE': cmd_play_pause, 'PAUSE': cmd_pause, 'STOP': cmd_stop,\n        'NEXT': cmd_next, 'PREV': cmd_prev, 'SKIPFWD': cmd_skip_fwd, 'SKIPBACK': cmd_skip_back,\n        'RESTART': cmd_restart, 'SETARTIST': cmd_set_artist, 'SETALBUM': cmd_set_album,\n        'SETTRACK': cmd_set_track, 'PLAYARTIST': cmd_play_artist, 'PLAYALBUM': cmd_play_album,\n        'PLAYALL': cmd_play_all, 'SETVOL': cmd_volume, 'SETOUT': cmd_output,\n        'SETSHUF': cmd_shuffle, 'SETREP': cmd_repeat, 'RESCAN': cmd_rescan,\n    }\n"
+  },
+  "tests": {},
+  "custom_param_docs": "<h3>Network Music settings</h3>\n<p>Fill in the first two settings, then save. The plugin reads your music list from the network share right away. Nothing is copied to the eisy except the song that is playing (and the next one).</p>\n<ul>\n<li><b>NAS_HOST</b> - the network address of your NAS or computer, for example <code>192.168.0.155</code>, or its name. You can find it in your router's list of devices or on the NAS's own web page. A device that keeps the same address is best (ask your router to always give it the same one).</li>\n<li><b>SHARE_NAME</b> - the name of the shared folder that holds your music, exactly as the NAS or computer calls it, for example <code>usbdisk1</code>. On a Buffalo LinkStation the shares are usually <code>share</code> and <code>usbdisk1</code>. This is the share name, not a folder path.</li>\n<li><b>NAS_USER</b> and <b>NAS_PASSWORD</b> - leave both empty if the share can be opened without logging in (guest access). If it asks for a user name and password, enter them here. Note: like every plugin setting, the password is stored on the eisy as plain text.</li>\n<li><b>MUSIC_FOLDER</b> - optional. If your music is in a folder inside the share (for example <code>Music</code>) rather than at the top of it, enter that folder here. Leave empty when the artist folders are at the top of the share.</li>\n<li><b>SKIP_SECONDS</b> - how far <b>Skip Forward</b> and <b>Skip Back</b> jump, 5 to 300 seconds (default 30).</li>\n<li><b>JACK_NAME_MATCH</b> - part of the sound device's name used to find the back earphone jack. The default <code>ATE1133</code> matches the USB audio chip seen on this eisy. You normally never need to change it.</li>\n</ul>\n<h3>How your music should be organised</h3>\n<p>The plugin expects <b>Artist / Album / songs</b>: one folder per artist (or band), and inside it either the songs directly or one sub-folder per album. Folders such as <i>CD1</i> and <i>CD2</i> inside an album are included in that album. Pictures, playlists and system folders are ignored. Songs can be mp3, m4a, aac, flac, wav, ogg or wma.</p>\n<h3>Using it</h3>\n<p>On the <b>Network Music Player</b> node use <b>Pick Artist</b>, then optionally <b>Pick Album</b>, then <b>Play</b> (or <b>Play Song</b> to start at one song). <b>Play Artist</b> and <b>Play Album</b> pick and play in one step, and <b>Shuffle Whole Library</b> plays everything in random order. The choice lists show names; programs store the list <i>number</i>, so if you add or remove artists, check any program that plays a particular artist.</p>\n<p>Choosing sound: <b>Auto</b> uses the Bluetooth speaker when one is connected, otherwise the back jack. <b>Bluetooth</b> and <b>Back Jack</b> force one or the other.</p>\n<p>The library list is read again when the plugin starts, once a day while nothing is playing, and whenever you press <b>Rescan Library</b>.</p>\n<p>Tried a different NAS or a password-protected share? Please send the author feedback, including the plugin log if something did not work.</p>",
+  "custom_typed_params": null,
+  "controller_class": "Controller",
+  "controller_module": "plugin",
+  "version": "0.1.1"
+}

@@ -1,0 +1,464 @@
+{
+  "editors": [
+    {
+      "id": "ed_play_state",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5",
+          "names": {
+            "0": "Stopped",
+            "1": "Playing",
+            "2": "Starting",
+            "3": "Error",
+            "4": "No Speaker Found",
+            "5": "Paused"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_artist_sel",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 1000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_album_sel",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_track_sel",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 300,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 100000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_seconds",
+      "ranges": [
+        {
+          "uom": "58",
+          "min": 0,
+          "max": 86400,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_volume",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ed_output",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "Auto",
+            "1": "Bluetooth",
+            "2": "Back Jack"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_shuffle",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Off",
+            "1": "On"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_repeat",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "Off",
+            "1": "Repeat All",
+            "2": "Repeat Song"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ed_scan_state",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4",
+          "names": {
+            "0": "Idle",
+            "1": "Reading Share",
+            "2": "Done",
+            "3": "Failed",
+            "4": "Not Set Up"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "Network Music",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DISCOVER",
+            "name": "Rescan Library",
+            "native": "false",
+            "parameters": []
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "music_player",
+      "name": "Network Music Player",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Playback",
+          "editor": "ed_play_state"
+        },
+        {
+          "id": "ARTIST_NO",
+          "name": "Artist",
+          "editor": "ed_artist_sel"
+        },
+        {
+          "id": "ALBUM_NO",
+          "name": "Album",
+          "editor": "ed_album_sel"
+        },
+        {
+          "id": "TRACK_NO",
+          "name": "Song",
+          "editor": "ed_track_sel"
+        },
+        {
+          "id": "NOW_NO",
+          "name": "Now Playing",
+          "editor": "ed_count"
+        },
+        {
+          "id": "TRK_POS",
+          "name": "Position",
+          "editor": "ed_seconds"
+        },
+        {
+          "id": "TRK_DUR",
+          "name": "Length",
+          "editor": "ed_seconds"
+        },
+        {
+          "id": "SVOL",
+          "name": "Volume",
+          "editor": "ed_volume"
+        },
+        {
+          "id": "OUTPUT",
+          "name": "Output",
+          "editor": "ed_output"
+        },
+        {
+          "id": "SHUFFLE",
+          "name": "Shuffle",
+          "editor": "ed_shuffle"
+        },
+        {
+          "id": "REPEAT",
+          "name": "Repeat",
+          "editor": "ed_repeat"
+        },
+        {
+          "id": "SCAN_ST",
+          "name": "Music Library",
+          "editor": "ed_scan_state"
+        },
+        {
+          "id": "LIB_TRKS",
+          "name": "Songs in Library",
+          "editor": "ed_count"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "PLAY",
+            "name": "Play / Resume",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "PLAYPAUSE",
+            "name": "Play / Pause",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "PAUSE",
+            "name": "Pause",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "STOP",
+            "name": "Stop",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "NEXT",
+            "name": "Next Song",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "PREV",
+            "name": "Previous Song",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "SKIPFWD",
+            "name": "Skip Forward",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "SKIPBACK",
+            "name": "Skip Back",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Song",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "SETARTIST",
+            "name": "Pick Artist",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Artist",
+                "editor": "ed_artist_sel",
+                "optional": false,
+                "init": "ARTIST_NO"
+              }
+            ]
+          },
+          {
+            "id": "SETALBUM",
+            "name": "Pick Album",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Album",
+                "editor": "ed_album_sel",
+                "optional": false,
+                "init": "ALBUM_NO"
+              }
+            ]
+          },
+          {
+            "id": "SETTRACK",
+            "name": "Play Song",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Song",
+                "editor": "ed_track_sel",
+                "optional": false,
+                "init": "TRACK_NO"
+              }
+            ]
+          },
+          {
+            "id": "PLAYARTIST",
+            "name": "Play Artist",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Artist",
+                "editor": "ed_artist_sel",
+                "optional": false,
+                "init": "ARTIST_NO"
+              }
+            ]
+          },
+          {
+            "id": "PLAYALBUM",
+            "name": "Play Album",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Album",
+                "editor": "ed_album_sel",
+                "optional": false,
+                "init": "ALBUM_NO"
+              }
+            ]
+          },
+          {
+            "id": "PLAYALL",
+            "name": "Shuffle Whole Library",
+            "native": "false",
+            "parameters": []
+          },
+          {
+            "id": "SETVOL",
+            "name": "Set Volume",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Volume",
+                "editor": "ed_volume",
+                "optional": false,
+                "init": "SVOL"
+              }
+            ]
+          },
+          {
+            "id": "SETOUT",
+            "name": "Set Output",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Output",
+                "editor": "ed_output",
+                "optional": false,
+                "init": "OUTPUT"
+              }
+            ]
+          },
+          {
+            "id": "SETSHUF",
+            "name": "Set Shuffle",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Shuffle",
+                "editor": "ed_shuffle",
+                "optional": false,
+                "init": "SHUFFLE"
+              }
+            ]
+          },
+          {
+            "id": "SETREP",
+            "name": "Set Repeat",
+            "native": "false",
+            "parameters": [
+              {
+                "id": "",
+                "name": "Repeat",
+                "editor": "ed_repeat",
+                "optional": false,
+                "init": "REPEAT"
+              }
+            ]
+          },
+          {
+            "id": "RESCAN",
+            "name": "Rescan Library",
+            "native": "false",
+            "parameters": []
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}
